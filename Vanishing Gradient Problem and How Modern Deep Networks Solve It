@@ -1,0 +1,59 @@
+
+---
+
+## **3️⃣ Vanishing Gradient Problem and How Modern Deep Networks Solve It**
+
+```markdown
+# Vanishing Gradient Problem and How Modern Deep Networks Solve It
+
+## Introduction
+The vanishing gradient problem is a **major challenge in training deep neural networks**. During backpropagation, gradients of the loss function with respect to weights **shrink exponentially** across layers. This slows down learning and makes deep networks difficult to train.
+
+---
+
+## Causes of Vanishing Gradients
+- Deep networks with many layers  
+- Activation functions that squash outputs (Sigmoid, Tanh)  
+- Poor weight initialization  
+
+---
+
+## How Modern Networks Solve It
+
+### 1. ReLU Activation Function
+- ReLU does not saturate for positive inputs, helping maintain gradient magnitude.  
+
+### 2. Batch Normalization
+- Normalizes activations in each layer, stabilizing learning and reducing gradient shrinkage.  
+
+### 3. Residual Connections (ResNet)
+- Allows gradients to **flow directly** across layers via skip connections.  
+- This enables extremely deep networks (100+ layers) to train effectively.
+
+---
+
+## Applications
+- Deep CNNs for image recognition (ResNet, DenseNet)  
+- NLP models like Transformers  
+- Reinforcement learning networks  
+
+---
+
+## Example (Residual Block in Keras)
+```python
+from tensorflow.keras.layers import Add, Conv2D, Activation, Input
+from tensorflow.keras.models import Model
+
+def residual_block(x, filters):
+    shortcut = x
+    x = Conv2D(filters, (3,3), padding='same')(x)
+    x = Activation('relu')(x)
+    x = Conv2D(filters, (3,3), padding='same')(x)
+    x = Add()([shortcut, x])
+    x = Activation('relu')(x)
+    return x
+
+input_layer = Input(shape=(64,64,3))
+output_layer = residual_block(input_layer, 32)
+model = Model(inputs=input_layer, outputs=output_layer)
+model.summary()
