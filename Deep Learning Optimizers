@@ -1,0 +1,66 @@
+# Deep Learning Optimizers: How Neural Networks Learn Efficiently
+
+## Introduction
+Optimizers are algorithms that control **how neural networks update their weights** during training to minimize the loss function. Choosing the right optimizer is crucial for **fast convergence, better accuracy, and stable learning**.  
+
+Deep learning networks often have millions of parameters, and optimizers determine how efficiently these parameters are updated.
+
+---
+
+## How Optimizers Work
+During training, optimizers use **gradients of the loss function** to adjust the weights of the network. The **goal is to reach the minimum of the loss function** efficiently while avoiding pitfalls like local minima or overshooting.
+
+---
+
+## Common Optimizers in Deep Learning
+
+### 1. Gradient Descent (GD)
+- Updates weights using the **full dataset** at every iteration.  
+- Simple but **computationally expensive** for large datasets.
+
+### 2. Stochastic Gradient Descent (SGD)
+- Updates weights using **one or a small batch of samples** at a time.  
+- Faster than GD and introduces some randomness, which helps escape local minima.
+
+### 3. Adam (Adaptive Moment Estimation)
+- Combines **RMSProp and momentum**.  
+- Maintains a running average of gradients and squared gradients.  
+- **Popular choice** due to efficiency and faster convergence.
+
+### 4. RMSProp
+- Adapts learning rates for each parameter individually.  
+- Works well with **non-stationary objectives** (e.g., RNNs).
+
+---
+
+## Advantages of Using Optimizers
+- Faster convergence to the minimum.  
+- Better generalization on unseen data.  
+- Avoids getting stuck in local minima.  
+- Handles large-scale datasets efficiently.  
+
+---
+
+## Applications
+- Training deep **CNNs** for image recognition.  
+- Training **RNNs** and LSTMs for sequence prediction.  
+- **Transformer models** in NLP tasks.  
+- Reinforcement learning algorithms.  
+
+---
+
+## Example (Using Adam in Keras)
+```python
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+from tensorflow.keras.optimizers import Adam
+
+model = Sequential([
+    Dense(64, activation='relu', input_shape=(100,)),
+    Dense(10, activation='softmax')
+])
+
+# Using Adam optimizer
+optimizer = Adam(learning_rate=0.001)
+model.compile(optimizer=optimizer, loss='categorical_crossentropy', metrics=['accuracy'])
+model.summary()
